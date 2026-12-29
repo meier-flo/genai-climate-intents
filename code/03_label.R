@@ -6,7 +6,7 @@
 # The model sees the user messages of the opening window, numbered [1], [2], ...
 # (no assistant replies). Messages over 500 words are shown as excerpts.
 # Agreement with the author: relevance on 100 random candidates, intent on a
-# blind sample of 50 substantive conversations.
+# blind sample of 100 substantive conversations.
 # Input:  work/window_messages.parquet, work/candidates.parquet, data/author_*.csv
 # Output: work/relevance.parquet, output/intent_labels.csv, output/agreement.csv
 # Cost: about 4,000 requests, a few US dollars with the Batch API. Batches can
@@ -89,7 +89,7 @@ print(count(relevance, climate, valid))
 
 # ---- Step 9: intent ------------------------------------------------------------------
 
-intent_prompt <- read_prompt("prompts/intent_v4.txt")
+intent_prompt <- read_prompt("prompts/intents.txt")
 intent_input <- relevance |>
   filter(climate == "substantive", valid) |>
   select(conv_id, first_climate_message) |>
