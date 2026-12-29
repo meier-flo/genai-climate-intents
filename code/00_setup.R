@@ -94,7 +94,7 @@ first_words <- function(text, n) {
 
 # ---- Lexicon ---------------------------------------------------------------
 
-# prompts/lexicon_en_v1.txt: "# ---- Facet ----" starts a facet, one concept
+# prompts/lexicon_en.txt: "# ---- Facet ----" starts a facet, one concept
 # per line, spelling variants separated by " | ". The first variant is the
 # concept name. Returns one row per variant.
 read_lexicon <- function() {
