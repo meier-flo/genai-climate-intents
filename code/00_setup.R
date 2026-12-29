@@ -98,7 +98,7 @@ first_words <- function(text, n) {
 # per line, spelling variants separated by " | ". The first variant is the
 # concept name. Returns one row per variant.
 read_lexicon <- function() {
-  tibble(line = read_lines("prompts/lexicon_en_v1.txt")) |>
+  tibble(line = read_lines("prompts/lexicon_en.txt")) |>
     mutate(facet = str_match(line, "^# ---- (.*) ----")[, 2]) |>
     fill(facet) |>
     filter(!str_detect(line, "^#"), line != "") |>
