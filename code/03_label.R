@@ -9,9 +9,8 @@
 # blind sample of 100 substantive conversations.
 # Input:  work/window_messages.parquet, work/candidates.parquet, data/author_*.csv
 # Output: work/relevance.parquet, output/intent_labels.csv, output/agreement.csv
-# Cost: about 4,000 requests, a few US dollars with the Batch API. Batches can
-# take up to a few hours. If the script stops, run it again: ellmer picks up the
-# batch from the file in work/ instead of sending the requests again.
+
+
 
 source("code/00_setup.R")
 library(ellmer)
